@@ -76,7 +76,10 @@ Read n bytes from SPI device.
 
     writebytes(list of values)
 
-Writes a list of values to SPI device.
+Writes a sequence of `int` values (1 to 4096 items) to the SPI device. Each
+value must be a Python `int` and is cast to an unsigned 8-bit integer
+(`uint8`); non-`int` elements such as `ctypes.c_uint8` raise `TypeError`.
+Unlike `writebytes2`, `writebytes` does not use the buffer protocol.
 
     writebytes2(list of values)
 
