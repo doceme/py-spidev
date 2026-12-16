@@ -95,15 +95,24 @@ SPI-connected displays for instance.
 Performs an SPI transaction. Chip-select should be released and reactivated
 between blocks. Delay specifies the delay in usec between blocks.
 
+Note that when passed a `list`, `xfer` modifies it in place with the received
+bytes and returns it. Pass a `tuple` (for example `spi.xfer(tuple(values))`)
+to avoid modifying the original sequence, in which case a `tuple` is returned.
+
     xfer2(list of values[, speed_hz, delay_usec, bits_per_word])
 
 Performs an SPI transaction. Chip-select should be held active between blocks.
+
+Like `xfer`, `xfer2` modifies a passed `list` in place with the received bytes
+and returns it. Pass a `tuple` to leave the original sequence unchanged.
 
     xfer3(list of values[, speed_hz, delay_usec, bits_per_word])
 
 Similar to `xfer2` but accepts arbitrary large lists. If list size exceeds
 buffer size (which is read from `/sys/module/spidev/parameters/bufsiz`), data
-will be split into smaller chunks and sent in multiple operations.
+will be split into smaller chunks and sent in multiple operations. Unlike
+`xfer` and `xfer2`, `xfer3` does not modify its input list and always returns
+a `tuple`.
 
     close()
 
